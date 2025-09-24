@@ -1,10 +1,9 @@
 import { defineConfig } from 'vite';
-import { extensions, classicEmberSupport, ember } from '@embroider/vite';
+import { extensions, ember } from '@embroider/vite';
 import { babel } from '@rollup/plugin-babel';
 
 export default defineConfig({
   plugins: [
-    classicEmberSupport(),
     ember(),
     // extra plugins here
     babel({
@@ -12,4 +11,14 @@ export default defineConfig({
       extensions,
     }),
   ],
+  test: {
+    browser: {
+      enabled: true,
+      provider: 'playwright',
+      // https://vitest.dev/guide/browser/playwright
+      instances: [
+        { browser: 'chromium' },
+      ],
+    },
+  },
 });
